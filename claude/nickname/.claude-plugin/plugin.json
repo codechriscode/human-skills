@@ -1,0 +1,12 @@
+{
+  "name": "nickname",
+  "description": "Label every commit SHA, ticket key or PR number mentioned in prose with a short, stable nickname that says what it is and where it came from",
+  "version": "1.0.0",
+  "author": {
+    "name": "Chris"
+  },
+  "homepage": "https://github.com/codechriscode/human-skills",
+  "repository": "https://github.com/codechriscode/human-skills",
+  "license": "MIT",
+  "keywords": ["communication", "commits", "tickets", "pull-requests"]
+}

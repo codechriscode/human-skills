@@ -39,6 +39,18 @@
         "translation",
         "communication"
       ]
+    },
+    {
+      "name": "nickname",
+      "source": "./claude/nickname",
+      "description": "Label every commit, ticket or PR mentioned in prose with a short, stable nickname",
+      "category": "communication",
+      "keywords": [
+        "communication",
+        "commits",
+        "tickets",
+        "pull-requests"
+      ]
     }
   ]
 }
