@@ -1,0 +1,19 @@
+{
+  "name": "human-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The anti-meat-proxy skill set for Pi: chat in your language and learn a subject with quizzes",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "repository": "github:codechriscode/human-skills",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "skills": ["./pi/skills"],
+    "prompts": ["./pi/prompts"],
+    "extensions": ["./pi/extensions/questionnaire.ts"]
+  }
+}
