@@ -69,7 +69,7 @@ pi install git:github.com/codechriscode/human-skills
 
 Run `/reload` in an open session. `/polyglot <languages>` and `/walk-me-through <subject>` then work as literal slash commands, and both skills also trigger by phrase or with `/skill:<name>`.
 
-Both skills ask their questions with `hs_questionnaire`, a tabbed question tool that the package ships in `pi/extensions/`. It is a fork of Pi's `questionnaire` example extension, renamed so it loads next to a copy of the original. In a non-interactive session the skills ask the same questions in plain chat.
+Both skills ask their questions with `hs_questionnaire`, a tabbed question tool that the package ships in `pi/extensions/`. It is a fork of Pi's `questionnaire` example extension, renamed so it loads next to a copy of the original. After the user answers, it adds a short summary to the transcript (each question, then `> answer`, up to 100 characters per line). The summary is display-only and does not enter the model context. In a non-interactive session the skills ask the same questions in plain chat.
 
 agent-topics has no Pi flavor yet. Its Claude Code flavor depends on native background subagents that the user can open and chat with; Pi has no such feature, so the port needs a Pi extension rather than a skill.
 
