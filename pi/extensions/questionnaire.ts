@@ -18,7 +18,6 @@ import {
 	Key,
 	matchesKey,
 	Text,
-	truncateToWidth,
 	visibleWidth,
 	wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
@@ -96,8 +95,16 @@ interface SummaryItem {
 	answer: string;
 }
 
+// Not truncateToWidth: it writes a style reset before the ellipsis, which drops the line background.
 function summaryLine(text: string): string {
-	return truncateToWidth(text.replace(/\s+/g, " ").trim(), SUMMARY_LINE_MAX, "…");
+	const line = text.replace(/\s+/g, " ").trim();
+	if (visibleWidth(line) <= SUMMARY_LINE_MAX) return line;
+	let kept = "";
+	for (const char of line) {
+		if (visibleWidth(kept + char) > SUMMARY_LINE_MAX - 1) break;
+		kept += char;
+	}
+	return `${kept}…`;
 }
 
 export default function questionnaire(pi: ExtensionAPI) {
