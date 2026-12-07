@@ -25,13 +25,13 @@ Pi has no built-in subagent. If a subagent tool is loaded, use it for broad sear
 
 ## Asking questions
 
-Intake and quizzes use the `questionnaire` tool: one call shows all its questions as tabs. Each option has a `value`, a `label`, and an optional `description`. Each question takes exactly one answer.
+Intake and quizzes use the `hs_questionnaire` tool, which ships with this package: one call shows all its questions as tabs. Each option has a `value`, a `label`, and an optional `description`. Each question takes exactly one answer.
 
-If no `questionnaire` tool is loaded, ask the same questions in one plain message. Number the questions, letter the options (`a`, `b`, `c`, `d`), and ask for one reply such as `1b 2a 3d`. Every rule below about options, order, and hints still applies.
+If the tool is not loaded or returns an error (for example in a non-interactive session), ask the same questions in one plain message. Number the questions, letter the options (`a`, `b`, `c`, `d`), and ask for one reply such as `1b 2a 3d`. Every rule below about options, order, and hints still applies.
 
-## Phase 1 — Intake (one questionnaire call)
+## Phase 1 — Intake (one hs_questionnaire call)
 
-Ask only what the context does not already answer. At most 4 questions in one `questionnaire` call:
+Ask only what the context does not already answer. At most 4 questions in one `hs_questionnaire` call:
 
 - **Goal:** review / implement / debug / general understanding.
 - **Familiarity** with this area: new / used it / changed it before.
@@ -133,7 +133,7 @@ Rules:
 
 ## Quiz (on every `continue`, before the next turn)
 
-One `questionnaire` call with 3 or 4 questions about the turn just taught.
+One `hs_questionnaire` call with 3 or 4 questions about the turn just taught.
 
 - Each question has 3 or 4 options. Exactly one is correct.
 - **Shuffle:** put the correct option at a different position in each question. Across one quiz, do not use the same position for all questions. Never mark an option as recommended or add any other hint.

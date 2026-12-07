@@ -29,7 +29,7 @@ The rules live in a block in `~/.pi/agent/AGENTS.md` (`$PI_CODING_AGENT_DIR/AGEN
 
 ## Setup (`/polyglot`, or the first use with no block)
 
-1. Ask at most two questions in one `questionnaire` tool call: "Which language do we chat in?" and "Which language for everything else (Jira, Slack, GitHub, code)?". Offer a few likely languages and keep `allowOther` on, so the user can type any language. Offer "Detect per environment" as an option for the second question. If no `questionnaire` tool is loaded, ask both questions in one plain message. Skip a question if the user already answered it in the message, for example `/polyglot chat pt, rest en`.
+1. Ask at most two questions in one `hs_questionnaire` tool call (it ships with this package): "Which language do we chat in?" and "Which language for everything else (Jira, Slack, GitHub, code)?". Offer a few likely languages and keep `allowOther` on, so the user can type any language. Offer "Detect per environment" as an option for the second question. If the tool is not loaded or returns an error (for example in a non-interactive session), ask both questions in one plain message. Skip a question if the user already answered it in the message, for example `/polyglot chat pt, rest en`.
 2. If the user names environment rules in the same message, add them with the source `user`.
 3. Write the block into the AGENTS.md above. If the file has an `AGENTS.override.md` sibling, Pi reads that file instead, so write the block there. Replace the old block if one exists. Append it at the end if none exists. Do not change anything outside the markers.
 4. Confirm in one line, in the chat language.
