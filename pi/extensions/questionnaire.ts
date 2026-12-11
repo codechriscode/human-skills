@@ -1,6 +1,7 @@
 // Fork of examples/extensions/questionnaire.ts from @earendil-works/pi-coding-agent 1.8.0
 // (https://github.com/earendil-works/pi), MIT License, Copyright (c) Mario Zechner.
 // The tool is renamed to hs_questionnaire so it can load next to a copy of the original.
+// After the answers, it adds a transcript-only summary entry, styled like a user message.
 
 /**
  * Questionnaire Tool - Unified tool for asking single or multiple questions
@@ -11,6 +12,7 @@
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
+	Box,
 	Editor,
 	type EditorTheme,
 	Key,
@@ -85,7 +87,35 @@ function errorResult(
 	};
 }
 
+const SUMMARY_ENTRY = "hs_questionnaire:summary";
+const SUMMARY_LINE_MAX = 100;
+
+interface SummaryItem {
+	question: string;
+	answer: string;
+}
+
+// Not truncateToWidth: it writes a style reset before the ellipsis, which drops the line background.
+function summaryLine(text: string): string {
+	const line = text.replace(/\s+/g, " ").trim();
+	if (visibleWidth(line) <= SUMMARY_LINE_MAX) return line;
+	let kept = "";
+	for (const char of line) {
+		if (visibleWidth(kept + char) > SUMMARY_LINE_MAX - 1) break;
+		kept += char;
+	}
+	return `${kept}…`;
+}
+
 export default function questionnaire(pi: ExtensionAPI) {
+	// Custom entries stay out of the LLM context, so the summary costs no tokens.
+	pi.registerEntryRenderer<{ items: SummaryItem[] }>(SUMMARY_ENTRY, (entry, _options, theme) => {
+		const lines = entry.data?.items.flatMap((item) => [summaryLine(item.question), summaryLine(`> ${item.answer}`)]) ?? [];
+		const box = new Box(1, 1, (text) => theme.bg("userMessageBg", text));
+		box.addChild(new Text(theme.fg("userMessageText", lines.join("\n")), 0, 0));
+		return box;
+	});
+
 	pi.registerTool({
 		name: "hs_questionnaire",
 		label: "Questionnaire",
@@ -404,6 +434,13 @@ export default function questionnaire(pi: ExtensionAPI) {
 				};
 			}
 
+			pi.appendEntry(SUMMARY_ENTRY, {
+				items: questions.map((q) => ({
+					question: q.prompt,
+					answer: result.answers.find((a) => a.id === q.id)?.label ?? "(no answer)",
+				})),
+			});
+
 			const answerLines = result.answers.map((a) => {
 				const qLabel = questions.find((q) => q.id === a.id)?.label || a.id;
 				if (a.wasCustom) {
@@ -430,7 +467,7 @@ export default function questionnaire(pi: ExtensionAPI) {
 			return new Text(text, 0, 0);
 		},
 
-		renderResult(result, _options, theme, _context) {
+		renderResult(result, options, theme, _context) {
 			const details = result.details as QuestionnaireResult | undefined;
 			if (!details) {
 				const text = result.content[0];
@@ -438,6 +475,10 @@ export default function questionnaire(pi: ExtensionAPI) {
 			}
 			if (details.cancelled) {
 				return new Text(theme.fg("warning", "Cancelled"), 0, 0);
+			}
+			if (!options.expanded) {
+				const count = details.answers.length;
+				return new Text(theme.fg("success", "✓ ") + theme.fg("muted", `${count} answer${count !== 1 ? "s" : ""}`), 0, 0);
 			}
 			const lines = details.answers.map((a) => {
 				if (a.wasCustom) {
